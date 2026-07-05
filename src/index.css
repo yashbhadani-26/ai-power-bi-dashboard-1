@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* glass utilities remain unchanged */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+
+.glass-input {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  transition: all 0.15s ease-in-out;
+}
+
+.glass-input:focus {
+  background: #ffffff;
+  border-color: #005D40; /* Blinkit Forest Green */
+  box-shadow: 0 0 0 3px rgba(0, 93, 64, 0.12);
+}
+
+.glass-button-primary {
+  background: #005D40; /* Blinkit Dark Green */
+  color: #ffffff;
+  border: 1px solid #004d35;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-button-primary:hover {
+  background: #00744B; /* Blinkit Medium Green */
+  border-color: #005D40;
+  box-shadow: 0 4px 12px rgba(0, 93, 64, 0.15);
+  transform: translateY(-0.5px);
+}
+
+.glass-button-secondary {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-button-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-0.5px);
+}
+
+/* High Contrast Dark Mode Override */
+.dark-mode {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+}
+
+.dark-mode .bg-white { background-color: #0f172a !important; }
+.dark-mode .bg-slate-50 { background-color: #020617 !important; }
+.dark-mode .bg-slate-100 { background-color: #1e293b !important; }
+.dark-mode .bg-slate-200 { background-color: #334155 !important; }
+.dark-mode .bg-indigo-50 { background-color: rgba(79, 70, 229, 0.1) !important; }
+.dark-mode .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.1) !important; }
+.dark-mode .bg-rose-50 { background-color: rgba(225, 29, 72, 0.1) !important; }
+.dark-mode .bg-amber-50 { background-color: rgba(217, 119, 6, 0.1) !important; }
+
+.dark-mode .border-slate-100 { border-color: #1e293b !important; }
+.dark-mode .border-slate-150 { border-color: #1e293b !important; }
+.dark-mode .border-slate-200 { border-color: #334155 !important; }
+.dark-mode .border-indigo-100 { border-color: rgba(79, 70, 229, 0.2) !important; }
+.dark-mode .border-emerald-100 { border-color: rgba(16, 185, 129, 0.2) !important; }
+
+.dark-mode .text-slate-900 { color: #f8fafc !important; }
+.dark-mode .text-slate-800 { color: #f1f5f9 !important; }
+.dark-mode .text-slate-700 { color: #e2e8f0 !important; }
+.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+.dark-mode .text-slate-400 { color: #64748b !important; }
+
+.dark-mode .text-indigo-600 { color: #818cf8 !important; }
+.dark-mode .text-emerald-600 { color: #34d399 !important; }
+
+/* Invert default recharts tooltip in dark mode */
+.dark-mode .recharts-default-tooltip {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+.dark-mode .recharts-tooltip-item {
+  color: #f8fafc !important;
+}
+.dark-mode .recharts-tooltip-label {
+  color: #cbd5e1 !important;
+}
+
+/* Recharts Typography and Lines in Dark Mode */
+.dark-mode .recharts-text {
+  fill: #94a3b8 !important;
+}
+.dark-mode .recharts-cartesian-axis-tick-value,
+.dark-mode .recharts-polar-angle-axis-tick-value,
+.dark-mode .recharts-polar-radius-axis-tick-value {
+  fill: #cbd5e1 !important;
+}
+.dark-mode .recharts-cartesian-grid-horizontal line,
+.dark-mode .recharts-cartesian-grid-vertical line,
+.dark-mode .recharts-polar-grid-angle line,
+.dark-mode .recharts-polar-grid-concentric polygon,
+.dark-mode .recharts-polar-grid-concentric path {
+  stroke: #334155 !important;
+}
+.dark-mode .recharts-cartesian-axis line,
+.dark-mode .recharts-polar-radius-axis line,
+.dark-mode .recharts-polar-angle-axis line {
+  stroke: #475569 !important;
+}
+.dark-mode .recharts-legend-item-text {
+  color: #cbd5e1 !important;
+}
+
+.dark-mode .glass-panel,
+.dark-mode .glass-card,
+.dark-mode .glass-input {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark-mode .glass-card-hover:hover {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+/* Print Utilities for Executive PDF Reports */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  /* Hide all interactive components */
+  nav,
+  #uploader-drop-zone,
+  #auth-modal-overlay,
+  #auth-modal-card,
+  button,
+  select,
+  input,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Expand dashboards to take full print width */
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+
+  .print\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .print\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .print\:gap-4 {
+    gap: 16px !important;
+  }
+
+  /* Force chart white cards during printing */
+  .border,
+  .bg-slate-900\/30 {
+    border: 1px solid #cbd5e1 !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  h1, h2, h3, h4, h5, p, span, text {
+    color: #0f172a !important;
+  }
+}
+
+/* Sleek animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tech Grid Background Theme */
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center center;
+}
+
+.dark-mode .bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+}

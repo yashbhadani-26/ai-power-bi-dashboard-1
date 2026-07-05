@@ -1,0 +1,6 @@
+{
+  "name": "AI Power BI Dashboard",
+  "description": "Professional AI-driven data analysis, visualization, and automated trend reporting dashboard with secure Firestore collaboration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
